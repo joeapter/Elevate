@@ -1,26 +1,172 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
+/* === Palette 1 (Blush/Cream/Ivory + Charcoal) === */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ivory: #fffaf5;
+  --cream: #f6f2e8;
+  --blush: #f3e3e6;
+  --rose: #e7d0d6;
+  --charcoal: #2a2a2a;
+  --ink: #0f0f0f;
+  --gold: #d4af37;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+html, body {
+  background: var(--ivory);
+  color: var(--charcoal);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Utility shortcuts */
+.bg-ivory { background: var(--ivory); }
+.bg-cream { background: var(--cream); }
+.bg-blush { background: var(--blush); }
+.text-charcoal { color: var(--charcoal); }
+
+/* ✅ REMOVE global button styling — DO NOT STYLE `button` TAG DIRECTLY */
+/* Instead, we define reusable classes below. */
+
+@layer components {
+
+  /* Primary button (solid charcoal) */
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-xl px-5 py-3 font-medium transition;
+    background: var(--charcoal);
+    color: white;
   }
-}
+  .btn-primary:hover {
+    background: var(--ink);
+  }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  /* Outline button (charcoal border) */
+  .btn-outline {
+    @apply inline-flex items-center justify-center rounded-xl px-5 py-3 font-medium border transition;
+    border-color: var(--charcoal);
+    color: var(--charcoal);
+    background: transparent;
+  }
+  .btn-outline:hover {
+    background: var(--charcoal);
+    color: white;
+  }
+
+  /* ✅ Admin table action button */
+  .btn-admin {
+    @apply inline-flex items-center justify-center px-4 py-2 rounded-lg text-sm font-medium transition;
+    background: var(--charcoal);
+    color: white;
+  }
+  .btn-admin:hover {
+    background: var(--ink);
+  }
+
+  /* Text & layout components */
+  .nav-link {
+    @apply text-sm opacity-90 hover:opacity-100 transition;
+  }
+
+  .card-soft {
+    @apply rounded-2xl p-6 border;
+    background: linear-gradient(180deg, rgba(255,255,255,.6), rgba(255,255,255,.3));
+    border-color: var(--cream);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.4), 0 10px 20px rgba(40,40,40,.04);
+  }
+
+  .section-title { @apply text-2xl md:text-3xl font-serif; }
+
+  .eyebrow {
+    @apply uppercase tracking-[.18em] text-xs font-medium mb-3;
+    color: #7a6f6f;
+  }
+
+  .hero-title { @apply text-4xl md:text-6xl font-serif leading-tight; }
+
+  /* ✅ Fix transparency on hero copy */
+  .hero-sub {
+    @apply mt-4 max-w-2xl text-base md:text-lg text-charcoal opacity-80;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(60% 60% at 20% 10%, rgba(243,227,230,0.9), transparent 60%),
+      radial-gradient(50% 50% at 80% 0%, rgba(246,242,232,0.9), transparent 60%),
+      linear-gradient(to bottom, rgba(255,255,255,.6), rgba(255,255,255,0));
+    pointer-events: none;
+  }
+
+  .gallery-strip {
+    @apply grid;
+    grid-template-columns: repeat(8, minmax(120px,1fr));
+    gap: 6px;
+    padding: 6px;
+    background: var(--cream);
+  }
+
+  .gallery-tile {
+    height: 90px;
+    border-radius: 14px;
+    background:
+      linear-gradient(180deg, rgba(255,255,255,.7), rgba(255,255,255,.2)),
+      repeating-linear-gradient(45deg, rgba(0,0,0,.02) 0 10px, transparent 10px 20px);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.6);
+  }
+
+  .link-underline {
+    @apply underline underline-offset-4 decoration-[1.5px];
+  }
+
+  /* Mobile nav icon */
+  .i-bar {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--charcoal);
+    position: relative;
+  }
+  .i-bar::before,
+  .i-bar::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 22px;
+    height: 2px;
+    background: var(--charcoal);
+  }
+  .i-bar::before { top: -6px; }
+  .i-bar::after { top: 6px; }
+
+  .gallery-collage {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 14px;
+  }
+  
+  .collage-item {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  /* Pattern of big + small squares */
+  .collage-1 { grid-column: span 6; grid-row: span 2; }
+  .collage-2 { grid-column: span 3; grid-row: span 1; }
+  .collage-3 { grid-column: span 3; grid-row: span 1; }
+  .collage-4 { grid-column: span 6; grid-row: span 2; }
+  .collage-5 { grid-column: span 3; grid-row: span 1; }
+  .collage-6 { grid-column: span 3; grid-row: span 1; }
+  .collage-7 { grid-column: span 6; grid-row: span 2; }
+  .collage-8 { grid-column: span 6; grid-row: span 2; }
+  
+  @media (max-width: 768px) {
+    .gallery-collage {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .collage-item {
+      grid-column: span 1;
+      grid-row: span 1;
+      height: 180px;
+    }
+  }  
 }
